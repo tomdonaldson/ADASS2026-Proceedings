@@ -2,6 +2,6 @@
 P = P416
 V = 1
 A = Donaldson
-E = you@example.edu
+E = tdonaldson@stsci.edu
 # your figures, named P416_f1.eps, P416_f2.png, ...
 FIGS = $(filter-out P416_inc.tex,$(wildcard P416_*))
