@@ -1,232 +1,207 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
 \documentclass[11pt,twoside]{article}
-
-% Do NOT use ANY packages other than asp2023. 
 \usepackage{asp2023}
 
 \aspSuppressVolSlug
 \resetcounters
-
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
-
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Donaldson et al.}{Exploring Roman Data in the Cloud}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Exploring Roman Data in the Cloud: Integrating ipyaladin and Jdaviz in the Roman Research Nexus}
+\author{Tom~Donaldson, Sarah~Betti, Jackie~Champagne, Brian~Charlow,
+Patrick~Custer, Hatice~Karatay, Brett~Morris, and Celia~Parts}
+\affil{Space Telescope Science Institute, Baltimore, Maryland, USA;
+\email{tdonaldson@stsci.edu}}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\paperauthor{Tom~Donaldson}{tdonaldson@stsci.edu}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
+\paperauthor{Sarah~Betti}{}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
+\paperauthor{Jackie~Champagne}{}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
+\paperauthor{Brian~Charlow}{}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
+\paperauthor{Patrick~Custer}{}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
+\paperauthor{Hatice~Karatay}{}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
+\paperauthor{Brett~Morris}{}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
+\paperauthor{Celia~Parts}{}{}{Space Telescope Science Institute}{}{Baltimore}{Maryland}{}{USA}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
-
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Donaldson,~T.}
+%\aindex{Betti,~S.}
+%\aindex{Champagne,~J.}
+%\aindex{Charlow,~B.}
+%\aindex{Custer,~P.}
+%\aindex{Karatay,~H.}
+%\aindex{Morris,~B.}
+%\aindex{Parts,~C.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+The Nancy Grace Roman Space Telescope's data volume motivates analysis
+near the archive. We describe coordinated notebook tools and cloud-based
+generation of Hierarchical Progressive Surveys (HiPS) for the Roman
+Research Nexus. Jdaviz provides detailed visualization and analysis, while
+mast-aladin brings the ipyaladin sky atlas, footprints, and catalogs into
+JupyterLab. Linked tables, display synchronization, and flexible layouts
+connect these views to notebook code. A prototype pipeline uses Astropy's
+reproject package on Amazon Web Services to transform Roman skycells into
+HiPS backgrounds. Tests on simulated imaging demonstrate short processing
+times; production costs and survey organization remain under study.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+%\ssindex{applications!JupyterLab}
+%\ssindex{data!Hierarchical Progressive Surveys (HiPS)}
+%\ssindex{visualisation}
+%\ooindex{AladinLite, ascl:1402.005}
+%\ooindex{reproject, ascl:2011.023}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+\section{Exploration Near the Data}
 
+Roman's wide-field surveys challenge not only processing and storage, but
+also the work of finding, inspecting, and selecting data.
+Downloading large collections before selecting useful observations is an
+increasingly impractical starting point. The Roman Research
+Nexus (RRN), developed by the Space Telescope Science Institute (STScI),
+provides a cloud-based environment in which users can work near the
+data.\footnote{\url{https://roman-docs.stsci.edu/data-handbook/roman-research-nexus}}
+Hosted on Amazon Web Services (AWS), the Nexus combines JupyterLab, Roman
+software, shared workspaces, and scalable computing resources with access to
+data products from the Mikulski Archive for Space Telescopes (MAST).
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+Users need to identify the most useful data within initial query results
+and move naturally from discovery to analysis.  Coordinated notebook tools
+link tabular query results with sky context, helping users inspect and refine
+their selections before transitioning seamlessly to analysis in the same environment.
+HiPS backgrounds support the sky context visualization by making wide-area imagery
+accessible without loading the entire survey.
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+\section{One Notebook, Connected Views}
 
-\begin{itemize}
-\checklistitemize
+The workspace combines specialized tools rather than replacing them with
+a single application. Figure~\ref{P416_fig_workspace} shows the arrangement
+using JWST data to demonstrate the interface.
 
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
-\end{itemize}
+\articlefigure[width=\textwidth]{P416_f1.png}{P416_fig_workspace}{A connected
+JupyterLab workspace: notebook code at upper left, mast-table at lower left,
+Jdaviz at upper right, and mast-aladin at lower right. The table shows an
+observation selection, the sky atlas supplies footprints and image context,
+and Jdaviz provides a detailed image view. The example uses JWST
+data to illustrate the interface.}
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\textbf{Jdaviz} provides interactive visualization and analysis of images,
+spectra, and catalogs \citep{JDADF2026}. Users can combine point-and-click
+operations with a Python application programming interface (API), allowing
+an exploratory step to inform a scripted or repeated analysis. Depending on
+the data loaded, analysis tools include aperture photometry, spectral
+extraction, and model fitting. Users can inspect an individual product
+while retaining its wider spatial context in the sky atlas.
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+\textbf{mast-aladin} extends ipyaladin \citep{2020ASPC..522..117B}, the
+Jupyter interface to Aladin Lite, with conveniences for MAST
+data.\footnote{STScI software:
+\url{https://github.com/spacetelescope/mast-aladin},
+\url{https://github.com/spacetelescope/mast-table},
+\url{https://github.com/spacetelescope/motorcycle}, and
+\url{https://github.com/spacetelescope/jdaviz}.}
+It displays HiPS sky backgrounds with observation footprints and source
+catalogs, supports searches around the displayed sky position, and can
+load catalogs in Parquet format. Both interactive controls and a Python
+API are available.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+\textbf{mast-table} supplies the complementary tabular view. Built with
+Solara and Vue3, it supports visualization, filtering, and row selection.
+Linked table and sky selections let users relate metadata to the
+corresponding sources or footprints in Aladin.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+Two additional components organize the interaction. \textbf{MastManager},
+part of mast-aladin, automatically registers mast-aladin and Jdaviz
+instances to enable synchronization of selected displays. The
+\textbf{motorcycle} JupyterLab extension provides a Layout menu for arranging
+sidecar widgets in predefined configurations beside notebook code.
+Together, they support a workspace in which users can retain sky context,
+inspect individual products, and refine their selection without repeatedly
+scrolling through notebook output.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\section{Generating HiPS From Roman Skycells}
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+HiPS organizes sky imagery as a hierarchical, multiresolution collection
+of HEALPix tiles \citep{2015A&A...578A.114F}. Compatible viewers, including
+Aladin Lite, retrieve the tiles appropriate to the current sky position
+and zoom level. This makes HiPS a natural choice for browsing Roman's
+wide-field, high-resolution survey images.  We have developed
+a working prototype that builds HiPS surveys from Roman skycells.
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+Roman Level 3 mosaics use a HEALPix-derived, double-pixelization sky
+tessellation, with tangent-plane projection regions subdivided into
+skycells.\footnote{See ``Skymap Tessellation'' in the Roman Data Handbook:
+\url{https://roman-docs.stsci.edu/data-handbook}.}
+Each skycell is stored in an Advanced Scientific Data Format (ASDF) file
+with a $5000 \times 5000$ pixel image: a $4800 \times 4800$ pixel core
+surrounded by a 100-pixel border. These borders provide overlap with
+neighboring cells. The input skycells are not the same tessellation as
+the output HiPS tiles; reprojection and overlap handling are required
+to construct the sky background.
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+\subsection{Cloud Processing and Incremental Assembly}
 
+Our prototype uses Astropy's reproject package as the core of HiPS
+generation.\footnote{\url{https://docs.astropy.org/projects/reproject/en/stable/hips.html}}
+An operator submits references to the input skycells to an Amazon Simple
+Queue Service (SQS) queue. AWS Lambda workers receive these references,
+read the corresponding skycells from Amazon Simple Storage Service (S3),
+and run the reprojection. The queue-based workflow regulates dispatch
+and supports retries, with persistently failing work directed to a
+dead-letter queue for investigation. S3 holds the input data, generated
+HiPS collection, and intermediate overlap tiles.
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
+The processing adapts reproject for a memory-constrained, incremental
+workflow. Generated tiles are written to S3 rather than retained as a
+complete output collection in memory. When a new skycell contributes to
+an existing output tile, the stored contribution is retrieved and
+incorporated into the updated tile.
 
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
+Using a skycell as the unit of work allows many Lambda workers
+to run reprojections concurrently, rather than processing the survey
+sequentially. The queue distributes work across these workers, allowing
+processing capacity to scale without provisioning a persistent compute
+cluster. This parallelism enabled the approximately three-minute
+wall-clock processing time reported below.
+Keeping the workers and S3 data in the same AWS region avoids
+data-transfer charges between those services.
 
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
+\subsection{Preliminary Results and Production Planning}
 
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
+In an in-house test, 335 skycells of simulated Roman imaging covering
+approximately one square degree were processed to HiPS order 13.
+The run completed in approximately three minutes of wall-clock time,
+generated about 21~GB of output, and had a reported run cost of about
+US\$1. These are preliminary measurements for one simulated dataset,
+not a production service benchmark or a full lifecycle cost estimate.
+The short elapsed time reflects concurrent processing and should not
+be interpreted as the total compute time consumed.
 
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
+Despite the short processing time, production costs remain an important
+consideration. The choice of HiPS collections and their generation cadence
+remain under study.  The intended survey backgrounds
+include the Wide, Medium, and Deep components of the High Latitude Wide
+Area Survey, but sky coverage alone does not determine the production workload.
+Separate wavebands and epochs can require overlapping collections covering
+the same area.  The number of collections, maximum HiPS order, update policy,
+and retention of intermediate products affect both processing and storage
+costs.
 
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
+\section{Outlook}
 
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
+Coordinated notebook tools and progressive survey backgrounds
+collectively address many of the challenges in discovering, browsing,
+and analyzing large Roman datasets. Further work will refine both the
+user experience in notebook workflows and the HiPS generation process,
+with ongoing attention to costs and visually seamless combinations of
+images with differing backgrounds. The goal is a continuous path from
+archive discovery to reproducible analysis near the Roman data.
 
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
+\acknowledgements This work uses ipyaladin
+(\href{https://doi.org/10.26093/kpaw-kb74}{doi:10.26093/kpaw-kb74}), developed by CDS, Strasbourg
+Astronomical Observatory, France, and the Astropy community's reproject package.
 
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
+\bibliography{P416}
 
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{P416}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
-% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
+% \bookpartphoto[width=1.0\textwidth]{foobar.eps}{Conference photograph}
 
 \end{document}
